@@ -1,0 +1,13 @@
+db/
+incremental_db/
+output_files/
+qdb/
+*.qws
+ancien/roms/*.mif
+*.rom
+sim/*.ppm
+sim/*.img
+sim/sdtmp/
+sim/expected.hex
+sim/tb_menu
+firmware/build/

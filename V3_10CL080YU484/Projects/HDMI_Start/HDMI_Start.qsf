@@ -1,0 +1,51 @@
+# HDMI_Start - QMTECH Cyclone 10 Starter Kit V3 (10CL080YU484C8G)
+# Coeur HDMI : https://github.com/hdl-util/hdmi (MIT / Apache-2.0)
+
+set_global_assignment -name FAMILY "Cyclone 10 LP"
+set_global_assignment -name DEVICE 10CL080YU484C8G
+set_global_assignment -name TOP_LEVEL_ENTITY hdmi_start_top
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+
+# ---------------------------------------------------------------- sources
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/hdmi.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/tmds_channel.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/packet_assembler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/packet_picker.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/serializer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/auxiliary_video_information_info_frame.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/source_product_description_info_frame.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/audio_clock_regeneration_packet.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/audio_info_frame.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/audio_sample_packet.sv
+set_global_assignment -name VERILOG_FILE rtl/pll_hdmi.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/test_pattern.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/hdmi_start_top.sv
+set_global_assignment -name SDC_FILE HDMI_Start.sdc
+
+# ---------------------------------------------------------------- horloge, boutons, LED
+set_location_assignment PIN_G1 -to sys_clk
+set_location_assignment PIN_P4 -to sys_rst_n
+set_location_assignment PIN_P3 -to key_1
+set_location_assignment PIN_Y4 -to led_1
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sys_clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sys_rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to key_1
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to led_1
+
+# ---------------------------------------------------------------- HDMI (brochage QMTECH Test13_HDMI)
+# LVDS emule : seule la broche + est assignee, Quartus place la broche - (AB20, AB16, AB15, AB14)
+set_location_assignment PIN_AA20 -to TMDS[2]
+set_location_assignment PIN_AA16 -to TMDS[1]
+set_location_assignment PIN_AA15 -to TMDS[0]
+set_location_assignment PIN_AA14 -to TMDS_clock
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS[2]
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS[1]
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS[0]
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS_clock

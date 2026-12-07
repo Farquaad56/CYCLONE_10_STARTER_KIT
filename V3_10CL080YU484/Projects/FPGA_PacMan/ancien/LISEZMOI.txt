@@ -1,0 +1,4 @@
+Ancien chargement des ROM (avant le menu SD) : les ROM etaient integrees au .sof par un
+fichier roms/pacman_rom.mif (tools/make_rom_mif.py) et recopiees dans le coeur par
+rtl/rom_loader.sv. Ces fichiers ne font plus partie du projet Quartus ; ils sont gardes
+pour reference. Le menu SD (rtl/menu/, firmware/, tools/make_rom.py) les remplace.

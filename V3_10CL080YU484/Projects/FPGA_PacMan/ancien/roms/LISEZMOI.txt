@@ -1,0 +1,6 @@
+Ce dossier doit contenir pacman_rom.mif, fabrique a partir de VOS fichiers ROM :
+
+    python tools\make_rom_mif.py C:\chemin\vers\pacman.zip C:\chemin\vers\puckman.zip
+
+Les ROM Pac-Man sont protegees par le droit d'auteur : elles ne sont pas fournies,
+et le .mif produit ne doit pas etre partage. Voir README.md, section 1.
