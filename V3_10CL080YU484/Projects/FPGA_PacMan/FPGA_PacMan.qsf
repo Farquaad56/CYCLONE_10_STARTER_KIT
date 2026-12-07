@@ -1,0 +1,154 @@
+# FPGA_PacMan - QMTECH Cyclone 10 Starter Kit V3 (10CL080YU484C8G)
+# Coeur Pac-Man : MiSTer-devel/Arcade-Pacman_MiSTer (MikeJ, Sorgelig, T80 de Daniel Wallner)
+# Sortie HDMI   : https://github.com/hdl-util/hdmi (MIT / Apache-2.0), reprise de HDMI_Start
+
+set_global_assignment -name FAMILY "Cyclone 10 LP"
+set_global_assignment -name DEVICE 10CL080YU484C8G
+set_global_assignment -name TOP_LEVEL_ENTITY pacman_top
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1.0 Lite Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+
+# ---------------------------------------------------------------- sources : HDMI
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/hdmi.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/tmds_channel.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/packet_assembler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/packet_picker.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/serializer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/auxiliary_video_information_info_frame.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/source_product_description_info_frame.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/audio_clock_regeneration_packet.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/audio_info_frame.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hdl-util_hdmi/src/audio_sample_packet.sv
+
+# ---------------------------------------------------------------- sources : coeur Pac-Man (MiSTer)
+set_global_assignment -name VHDL_FILE pacman_core/rtl/cpu/T80_Pack.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/cpu/T80_ALU.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/cpu/T80_Reg.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/cpu/T80_MCode.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/cpu/T80.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/cpu/T80sed.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/sn76489/sn76489_top.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/sn76489/sn76489_tone.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/sn76489/sn76489_noise.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/sn76489/sn76489_latch_ctrl.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/sn76489/sn76489_clock_div.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/sn76489/sn76489_attenuator.vhd
+set_global_assignment -name SYSTEMVERILOG_FILE pacman_core/rtl/ym2149.sv
+set_global_assignment -name VHDL_FILE pacman_core/rtl/dpram.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/pacman_rom_descrambler.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/pacman_vram_addr.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/pacman_video.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/pacman_audio.vhd
+set_global_assignment -name VHDL_FILE pacman_core/rtl/pacman.vhd
+
+# ---------------------------------------------------------------- sources : carte
+set_global_assignment -name VERILOG_FILE rtl/pll_game.v
+set_global_assignment -name VERILOG_FILE rtl/pll_hdmi.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/video_rotate_scale.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/ps2_pad.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/board_buttons.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/seg7_diag.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/pacman_top.sv
+
+# ---------------------------------------------------------------- sources : menu SD
+# processeur PicoRV32 (YosysHQ, licence ISC), firmware dans firmware/fw*.hex
+set_global_assignment -name VERILOG_FILE rtl/menu/picorv32.v
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/menu/sd_spi.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/menu/osd_text.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/menu/menu_system.sv
+set_global_assignment -name SDC_FILE FPGA_PacMan.sdc
+
+# ---------------------------------------------------------------- horloge, boutons, LED
+set_location_assignment PIN_G1 -to sys_clk
+set_location_assignment PIN_P4 -to sys_rst_n
+set_location_assignment PIN_P3 -to key_1
+set_location_assignment PIN_Y4 -to led_1
+
+# ---------------------------------------------------------------- HDMI (brochage QMTECH Test13_HDMI, comme HDMI_Start)
+# LVDS emule : seule la broche + est assignee, Quartus place la broche - (AB20, AB16, AB15, AB14)
+set_location_assignment PIN_AA20 -to TMDS[2]
+set_location_assignment PIN_AA16 -to TMDS[1]
+set_location_assignment PIN_AA15 -to TMDS[0]
+set_location_assignment PIN_AA14 -to TMDS_clock
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS[2]
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS[1]
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS[0]
+set_instance_assignment -name IO_STANDARD LVDS_E_3R -to TMDS_clock
+
+# ---------------------------------------------------------------- manettes PS2 : Sipeed PMOD-2xDS2 sur J11
+# J11 (schema QMTECH V03) :  1 R2   2 P2   3 N2   4 M2   5 GND  6 3V3   (rangee manette 1)
+#                            7 R1   8 P1   9 N1  10 M1  11 GND 12 3V3   (rangee manette 2)
+# Ordre des signaux sur chaque rangee : CS, MOSI, MISO, SCLK, GND, 3V3
+set_location_assignment PIN_R2 -to ps2a_cs_n
+set_location_assignment PIN_P2 -to ps2a_mosi
+set_location_assignment PIN_N2 -to ps2a_miso
+set_location_assignment PIN_M2 -to ps2a_sclk
+set_location_assignment PIN_R1 -to ps2b_cs_n
+set_location_assignment PIN_P1 -to ps2b_mosi
+set_location_assignment PIN_N1 -to ps2b_miso
+set_location_assignment PIN_M1 -to ps2b_sclk
+# DAT de la manette est a collecteur ouvert : tirage interne vers le haut
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to ps2a_miso
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to ps2b_miso
+
+# ---------------------------------------------------------------- boutons de direction optionnels : J10
+# Un bouton entre la broche et GND (J10-5 ou J10-11). Rien de branche = relache.
+# J10 :  1 J1 = haut   2 H1 = bas   7 J2 = gauche   8 H2 = droite
+set_location_assignment PIN_J1 -to btn_up_n
+set_location_assignment PIN_H1 -to btn_down_n
+set_location_assignment PIN_J2 -to btn_left_n
+set_location_assignment PIN_H2 -to btn_right_n
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to btn_up_n
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to btn_down_n
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to btn_left_n
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to btn_right_n
+
+# ---------------------------------------------------------------- afficheur 7 segments (exemple QMTECH Test11)
+# diagnostic des manettes : identifiant de la manette 1 (2 chiffres) et de la manette 2 (1 chiffre)
+set_location_assignment PIN_W14  -to seg_n[0]
+set_location_assignment PIN_AB19 -to seg_n[1]
+set_location_assignment PIN_AB18 -to seg_n[2]
+set_location_assignment PIN_V13  -to seg_n[3]
+set_location_assignment PIN_U12  -to seg_n[4]
+set_location_assignment PIN_V15  -to seg_n[5]
+set_location_assignment PIN_AA19 -to seg_n[6]
+set_location_assignment PIN_U14  -to seg_n[7]
+set_location_assignment PIN_U11  -to seg_dig[2]
+set_location_assignment PIN_V16  -to seg_dig[1]
+set_location_assignment PIN_AA18 -to seg_dig[0]
+# Ces broches sont dans la banque 4, comme le HDMI (LVDS_E_3R) : Quartus impose a toute la
+# banque la meme tension. On les declare donc en "2.5 V" ; en sortie, elles montent simplement
+# a la tension reelle de la banque sur la carte. Meme reglage que les sorties HDMI.
+set_instance_assignment -name IO_STANDARD "2.5 V" -to seg_n[*]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to seg_dig[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to seg_dig[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to seg_dig[2]
+
+# ---------------------------------------------------------------- carte microSD (J3), mode SPI
+# Schema QMTECH V03 fig. 2-16 : D0 U19, D1 U20, D2 Y17, D3 W17, CMD W19, CLK W20, CD T18
+# (tirages de 4,7 k vers le 3V3 sur la carte). D1 et D2 ne servent pas en SPI.
+set_location_assignment PIN_W17 -to sd_cs_n
+set_location_assignment PIN_W20 -to sd_sck
+set_location_assignment PIN_W19 -to sd_mosi
+set_location_assignment PIN_U19 -to sd_miso
+set_location_assignment PIN_T18 -to sd_cd
+# W17 est dans la banque 4 (comme le HDMI) : meme reglage "2.5 V" que les 7 segments
+set_instance_assignment -name IO_STANDARD "2.5 V" -to sd_cs_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sd_sck
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sd_mosi
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sd_miso
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to sd_cd
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to sd_sck
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to sd_mosi
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top

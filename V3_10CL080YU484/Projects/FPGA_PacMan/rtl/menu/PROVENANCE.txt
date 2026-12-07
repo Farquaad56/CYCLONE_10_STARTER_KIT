@@ -1,0 +1,22 @@
+picorv32.v
+  Origine : https://github.com/YosysHQ/picorv32, commit ef203c2b0a3fb793280f5114941416c425c5b461
+  Copie sans modification.
+  Licence ISC, Copyright (C) 2015-2021 Claire Xenia Wolf <claire@yosyshq.com> :
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+font8x8.hex
+  Genere par firmware/tools/make_font.py a partir de font8x8_basic.h et
+  font8x8_ext_latin.h de https://github.com/dhepper/font8x8
+  (commit 8e279d2d864e79128e96188a6b9526cfa3fbfef9), Daniel Hepper,
+  domaine public (polices VGA IBM / Marcel Sondaar, domaine public).
